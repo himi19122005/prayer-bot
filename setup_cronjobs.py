@@ -25,6 +25,7 @@ TIMES = {
 }
 REPORT_TIME = "23:30"  # only used if GH_TOKEN and GH_REPO are set
 PREFIX = "Prayer bot - "
+REMINDER_HEADER = "Salah is the remembrance of Allah"  # first line of every reminder
 
 API = "https://api.cron-job.org"
 KEY = os.environ.get("CRONJOB_API_KEY", "")
@@ -61,7 +62,7 @@ def schedule(hhmm):
 
 
 def reminder_job(prayer, hhmm):
-    text = f"{prayer} reminder"
+    text = f"{REMINDER_HEADER}\n{prayer} reminder"
     url = (f"https://api.telegram.org/bot{TOKEN}/sendMessage?"
            + urllib.parse.urlencode({"chat_id": CHAT_ID, "text": text}))
     return {"title": PREFIX + prayer, "url": url, "enabled": True,
