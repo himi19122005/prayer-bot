@@ -25,7 +25,7 @@ TIMES = {
 }
 REPORT_TIME = "23:30"  # only used if GH_TOKEN and GH_REPO are set
 PREFIX = "Prayer bot - "
-REMINDER_HEADER = "Salah is the remembrance of Allah"  # first line of every reminder
+REMINDER_HEADER = "Remembrance of Allah is the essence of prayer"  # first line of every reminder
 
 API = "https://api.cron-job.org"
 KEY = os.environ.get("CRONJOB_API_KEY", "")
